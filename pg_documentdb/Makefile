@@ -37,6 +37,9 @@ USE_DOCUMENTDB_CORE = 1
 include $(OSS_SRC_DIR)/Makefile.cflags
 SOURCES = $(wildcard src/*.c) $(wildcard src/**/*.c)
 
+# Add SQL query router
+SOURCES += src/planner/sql_query_router.c
+
 OBJS = $(patsubst %.c,%.o,$(SOURCES))
 
 # Update to notify roaring to use the C atomics implementation (as opposed to c++): See roaring.h CROARING_ATOMIC_IMPL_C
